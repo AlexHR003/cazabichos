@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blackjack de Bichos y Facturas</title>
+<style>
+:root{--bg:#152c34;--ink:#0c1a20;--paper:#f4e8cc;--gold:#ffc93c;--red:#e4573d;--green:#68c481;--felt:#1e4d3b}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at top,#224552,var(--bg) 75%);color:var(--paper);font:700 16px "Trebuchet MS",sans-serif;min-height:100vh;display:flex;flex-direction:column;user-select:none}
+header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--ink);border-bottom:4px solid var(--gold)}
+header span{background:#ffffff14;border-radius:999px;padding:5px 14px;white-space:nowrap}
+#money{color:var(--gold);font-size:22px}
+#bill{color:#ff9b85}
+#meta{color:var(--green)}
+button{font:inherit;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:9px 16px;box-shadow:0 4px 0 #0008;cursor:pointer;transition:transform .08s}
+button:active{transform:translateY(2px)}
+button:disabled{filter:grayscale(.85) brightness(.65);cursor:default;transform:none}
+main{flex:1;display:flex;flex-direction:column;gap:14px;padding:16px;max-width:960px;width:100%;margin:0 auto}
+.table{background:radial-gradient(circle at center,#2c6e55,var(--felt) 75%);border:5px solid var(--ink);border-radius:24px;padding:20px;box-shadow:inset 0 0 40px #0007,0 10px 24px #0007;display:flex;flex-direction:column;gap:18px;flex:1}
+.topRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.chapBadge{background:var(--ink);color:var(--gold);padding:6px 14px;border-radius:999px;border:2px solid var(--gold)}
+.progressWrap{flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px}
+progress{width:100%;height:16px;accent-color:var(--gold)}
+.zone{display:flex;flex-direction:column;gap:8px;min-height:132px}
+.zoneTitle{display:flex;justify-content:space-between;align-items:center;font-size:15px;opacity:.95}
+.cards{display:flex;flex-wrap:wrap;gap:10px;min-height:104px;align-items:center}
+.card{width:88px;height:118px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 0 #0007;position:relative}
+.card.back{background:repeating-linear-gradient(45deg,#254d5e,#254d5e 8px,#173340 8px,#173340 16px);color:transparent}
+.card .top{display:flex;justify-content:space-between;font-size:13px}
+.card .bug{font-size:38px;text-align:center;line-height:1}
+.card .name{font-size:11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.bets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.status{background:#0007;border:2px solid #ffffff26;border-radius:14px;padding:12px 16px;text-align:center;font-size:17px;color:var(--gold);min-height:52px;display:flex;align-items:center;justify-content:center}
+.drawer{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.panel{background:var(--ink);border:3px solid #ffffff22;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.panel h3{color:var(--gold);font-size:17px}
+.billRow{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;background:#ffffff0d;font-size:14px}
+.billRow.active{border:2px solid var(--gold);background:#ffc93c22}
+.billRow.paid{opacity:.55;text-decoration:line-through}
+.modalBg{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modalBg.show{display:flex}
+.modal{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:18px;padding:24px;max-width:480px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center}
+.modal h2{color:#152c34;font-size:26px}
+.statsGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-size:14px}
+.statItem{background:#0001;padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between}
+</style></head><body>
+<header>
+  <span id="money">💰 0 €</span>
+  <span id="bill">🧾 Deuda: 0 €</span>
+  <span id="meta">⏳ Manos: 0/0</span>
+  <span id="loanBadge" style="color:#ffd166">🏦 Préstamo: 0 €</span>
+  <button id="loanBtn">🏦 Pedir rescate</button>
+  <button id="resetBtn">↺ Reiniciar</button>
+</header>
+<main>
+  <section class="table">
+    <div class="topRow">
+      <div class="chapBadge" id="chapBadge">Capítulo 1</div>
+      <div class="progressWrap">
+        <progress id="prog" value="0" max="100"></progress>
+        <small id="progTxt" style="text-align:center">0 / 0 € para liquidar el capítulo</small>
+      </div>
+    </div>
+
+    <div class="zone">
+      <div class="zoneTitle"><span>🤵 Crupier Ramiro</span><span id="dealerSum">?</span></div>
+      <div class="cards" id="dealerCards"></div>
+    </div>
+
+    <div class="zone">
+      <div class="zoneTitle"><span>🧑 Tu mano</span><span id="playerSum">0</span></div>
+      <div class="cards" id="playerCards"></div>
+    </div>
+
+    <div class="status" id="status">Elige apuesta para repartir cartas de bichos.</div>
+
+    <div class="bets" id="betRow"></div>
+    <div class="controls">
+      <button id="dealBtn">🃏 Repartir</button>
+      <button id="hitBtn" disabled>➕ Pedir bicho</button>
+      <button id="standBtn" disabled>✋ Plantarse</button>
+      <button id="doubleBtn" disabled>⚡ Doblar</button>
+    </div>
+  </section>
+
+  <section class="drawer">
+    <div class="panel">
+      <h3>🧾 Deudas del capítulo (meta)</h3>
+      <div id="billsList"></div>
+    </div>
+    <div class="panel">
+      <h3>📊 Registro infinito</h3>
+      <div id="summaryBox" style="font-size:14px;line-height:1.6"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modalBg" id="modalBg">
+  <div class="modal">
+    <div style="font-size:48px">🏆</div>
+    <h2>¡Capítulo liquidado!</h2>
+    <p id="modalMsg"></p>
+    <div class="statsGrid" id="modalStats"></div>
+    <button id="nextChapBtn">Seguir jugando (infinito)</button>
+  </div>
+</div>
+
+<script>
+const BUG_DECK = [
+  ['🐞','Mariquita',1],['🐜','Hormiga',2],['🪰','Mosca',3],['🦟','Mosquito',4],
+  ['🐝','Abeja',5],['🦗','Grillo',6],['🦋','Polilla',7],[' wasps'.trim()?'🐝':'🐝','Avispa',8],
+  ['🪳','Cucaracha',9],['🪲','Escarabajo',10],['🕷️','Araña',10],['🦂','Escorpión',10],
+  ['👑','Reina Bicho',11]
+];
+// Fix wasp icon cleanly
+BUG_DECK[7][0] = '🐝';
+
+// Cada capítulo tiene 5 deudas MUY caras; algunas dan más margen de manos para llegar justo.
+const CHAPTERS = [
+  { name:'La cocina de la abuela', bills:[['Luz',180,5],['Agua',340,6],['Gas',620,5],['Internet',1150,7],['Herencia',2100,6]] },
+  { name:'El patio de Ramiro',   bills:[['Basuras',3600,5],['Seguro',6800,7],['Tejado',12500,5],['Fontanero',23000,8],['Hipoteca',42000,6]] },
+  { name:'El huerto FumiCorp',     bills:[['Semillas',78000,5],['Riego',145000,7],['Suelo',270000,6],['Multa',500000,8],['Préstamo',920000,7]] },
+  { name:'El almacén del barrio',  bills:[['Alquiler',1700000,6],['Abogada',3200000,8],['Peritaje',5900000,6],['Tasas',11000000,9],['Fianza',20500000,7]] }
+];
+
+const state = {
+  ch: 0,
+  billIdx: 0,
+  handsInBill: 0,
+  money: 120,
+  bet: 25,
+  totalPaid: 0,
+  loan: 0,
+  loanCutPaid: 0,
+  handsPlayed: 0,
+  blackjacks: 0,
+  bugsDrawn: 0,
+  busts: 0,
+  player: [],
+  dealer: [],
+  phase: 'bet', // bet | player | done
+  hideDealer: true,
+  msg: 'Apuesta y reparte cartas de bichos.'
+};
+
+const $ = id => document.getElementById(id);
+
+function getChapter(ch){
+  if(ch < CHAPTERS.length) return CHAPTERS[ch];
+  const extra = ch - (CHAPTERS.length - 1);
+  const scale = Math.pow(3.6, extra);
+  const base = CHAPTERS[CHAPTERS.length - 1].bills;
+  return {
+    name: `Torre Infinita ${extra}`,
+    bills: base.map(([n,amt,limit],i)=>[`${n} ∞${extra}`, Math.round(amt*scale), limit + (i%2)])
+  };
+}
+
+function drawCard(){
+  const [icon,name,val] = BUG_DECK[Math.floor(Math.random()*BUG_DECK.length)];
+  state.bugsDrawn++;
+  return {icon,name,val};
+}
+
+function handValue(cards){
+  let sum = 0, aces = 0;
+  for(const c of cards){
+    if(c.val === 11){ aces++; sum += 11; }
+    else sum += c.val;
+  }
+  while(sum > 21 && aces > 0){ sum -= 10; aces--; }
+  return sum;
+}
+
+function currentBill(){
+  return getChapter(state.ch).bills[state.billIdx];
+}
+
+function chapterTarget(){
+  return getChapter(state.ch).bills.reduce((a,b)=>a+b[1],0);
+}
+
+function chapterPaidSoFar(){
+  const bills = getChapter(state.ch).bills;
+  let sum = 0;
+  for(let i=0;i<state.billIdx;i++) sum += bills[i][1];
+  return sum;
+}
+
+function renderCard(c, hidden=false){
+  if(hidden) return `<div class="card back"></div>`;
+  const tag = c.val === 11 ? 'A/1' : c.val;
+  return `<div class="card"><div class="top"><span>${tag}</span><span>${c.icon}</span></div><div class="bug">${c.icon}</div><div class="name">${c.name}</div></div>`;
+}
+
+function render(){
+  const chap = getChapter(state.ch);
+  const [bName, bAmt, bLimit] = currentBill();
+  const target = chapterTarget();
+  const paid = chapterPaidSoFar();
+
+  $('money').textContent = `💰 ${state.money.toLocaleString('es-ES')} €`;
+  $('bill').textContent = `🧾 ${bName}: ${bAmt.toLocaleString('es-ES')} €`;
+  $('meta').textContent = `⏳ Manos deuda: ${state.handsInBill}/${bLimit}`;
+  $('loanBadge').textContent = `🏦 Préstamo: ${state.loan.toLocaleString('es-ES')} €`;
+  $('loanBtn').textContent = state.loan > 0 ? `🏦 Pagar préstamo (${Math.min(state.money, state.loan).toLocaleString('es-ES')} €)` : '🏦 Pedir rescate';
+  $('loanBtn').disabled = state.loan > 0 ? state.money <= 0 : state.phase !== 'bet';
+  $('chapBadge').textContent = `Capítulo ${state.ch+1}: ${chap.name}`;
+
+  $('prog').max = target;
+  $('prog').value = paid;
+  $('progTxt').textContent = `Meta del capítulo (deudas): ${paid.toLocaleString('es-ES')} / ${target.toLocaleString('es-ES')} €`;
+
+  $('dealerCards').innerHTML = state.dealer.map((c,i)=>renderCard(c, state.hideDealer && i===1)).join('');
+  $('playerCards').innerHTML = state.player.map(c=>renderCard(c,false)).join('');
+
+  const pVal = handValue(state.player);
+  $('playerSum').textContent = state.player.length ? `${pVal}${pVal>21?' (¡Pasado!)':''}` : '0';
+  $('dealerSum').textContent = !state.dealer.length ? '?' : (state.hideDealer ? `${state.dealer[0].val}+?` : `${handValue(state.dealer)}`);
+
+  $('status').textContent = state.msg;
+
+  const presets = [10, 25, 50, 100].map(pct => Math.max(1, Math.floor(state.money * pct / 100)));
+  const unique = [...new Set([Math.min(state.bet, state.money||1), ...presets])].filter(v=>v>0);
+  $('betRow').innerHTML = `<span style="opacity:.9">Apuesta:</span> ` + unique.map(v =>
+    `<button data-bet="${v}" ${state.phase!=='bet' || v>state.money ? 'disabled' : ''}>${v.toLocaleString('es-ES')} €</button>`
+  ).join('');
+
+  $('dealBtn').disabled = state.phase !== 'bet' || state.money < 1;
+  $('hitBtn').disabled = state.phase !== 'player';
+  $('standBtn').disabled = state.phase !== 'player';
+  $('doubleBtn').disabled = state.phase !== 'player' || state.player.length !== 2 || state.money < state.bet;
+
+  $('billsList').innerHTML = chap.bills.map(([n,amt,lim],i) => {
+    const cls = i < state.billIdx ? 'billRow paid' : (i === state.billIdx ? 'billRow active' : 'billRow');
+    return `<div class="${cls}"><span>${i+1}. ${n} (${lim} manos)</span><strong>${amt.toLocaleString('es-ES')} €</strong></div>`;
+  }).join('');
+
+  $('summaryBox').innerHTML = `
+    <div>• Capítulos completados: <strong>${state.ch}</strong></div>
+    <div>• Total de deudas pagadas: <strong>${state.totalPaid.toLocaleString('es-ES')} €</strong></div>
+    <div>• Préstamo pendiente: <strong>${state.loan.toLocaleString('es-ES')} €</strong> (cobrado al 10%: <strong>${state.loanCutPaid.toLocaleString('es-ES')} €</strong>)</div>
+    <div>• Manos jugadas: <strong>${state.handsPlayed}</strong> · Blackjacks: <strong>${state.blackjacks}</strong></div>
+    <div>• Bichos repartidos: <strong>${state.bugsDrawn}</strong> · Pasadas: <strong>${state.busts}</strong></div>
+  `;
+}
+
+function checkBillsAfterRound(){
+  const chap = getChapter(state.ch);
+  let [bName, bAmt, bLimit] = chap.bills[state.billIdx];
+
+  while(state.money >= bAmt){
+    state.money -= bAmt;
+    state.totalPaid += bAmt;
+    state.billIdx++;
+    state.handsInBill = 0;
+    state.msg += ` ¡Pagaste "${bName}" (${bAmt.toLocaleString('es-ES')} €)!`;
+
+    if(state.billIdx >= chap.bills.length){
+      openChapterModal(chap);
+      return;
+    }
+    [bName, bAmt, bLimit] = chap.bills[state.billIdx];
+  }
+
+  if(state.handsInBill >= bLimit){
+    // Plazo agotado: recargo de deuda y reinicio del contador de manos con un empujón mínimo de rescate
+    const penalty = Math.round(bAmt * 0.25);
+    chap.bills[state.billIdx][1] = bAmt + penalty;
+    state.handsInBill = 0;
+    if(state.money < 25) state.money = 25;
+    state.msg += ` ⏰ Se acabó el plazo de "${bName}": sube +25% a ${chap.bills[state.billIdx][1].toLocaleString('es-ES')} € (rescate 25 €).`;
+  }
+}
+
+function openChapterModal(chap){
+  $('modalMsg').textContent = `Liquidaste todas las facturas de "${chap.name}". El modo infinito continúa con deudas aún más altas.`;
+  $('modalStats').innerHTML = `
+    <div class="statItem"><span>Capítulo</span><strong>${state.ch+1}</strong></div>
+    <div class="statItem"><span>Pagado</span><strong>${state.totalPaid.toLocaleString('es-ES')} €</strong></div>
+    <div class="statItem"><span>Manos</span><strong>${state.handsPlayed}</strong></div>
+    <div class="statItem"><span>Blackjacks</span><strong>${state.blackjacks}</strong></div>
+  `;
+  $('modalBg').classList.add('show');
+}
+
+function finishRound(outcome){
+  state.phase = 'bet';
+  state.hideDealer = false;
+  state.handsPlayed++;
+  state.handsInBill++;
+
+  let grossWin = 0;
+  if(outcome === 'blackjack'){
+    grossWin = Math.round(state.bet * 2.5);
+    state.blackjacks++;
+    state.msg = `👑 ¡Blackjack de bichos! Bruto: ${grossWin.toLocaleString('es-ES')} €.`;
+  } else if(outcome === 'win'){
+    grossWin = state.bet * 2;
+    state.msg = `✅ Ganaste la mano: bruto +${grossWin.toLocaleString('es-ES')} €.`;
+  } else if(outcome === 'push'){
+    state.money += state.bet;
+    state.msg = `🤝 Empate: recuperas ${state.bet.toLocaleString('es-ES')} €.`;
+  } else {
+    state.msg = `❌ Perdiste ${state.bet.toLocaleString('es-ES')} € contra Ramiro.`;
+  }
+
+  if(grossWin > 0){
+    let netWin = grossWin;
+    if(state.loan > 0){
+      const cut = Math.min(state.loan, Math.max(1, Math.floor(grossWin * 0.10)));
+      state.loan -= cut;
+      state.loanCutPaid += cut;
+      netWin = grossWin - cut;
+      state.msg += ` 🏦 Prestamista -10% (${cut.toLocaleString('es-ES')} €; restan ${state.loan.toLocaleString('es-ES')} €).`;
+    }
+    state.money += netWin;
+  }
+
+  if(state.money <= 0){
+    const rescue = Math.max(25, Math.round(currentBill()[1] * 0.15));
+    state.loan += rescue;
+    state.money = rescue;
+    state.msg += ` 🏦 Sin fondos: el prestamista te adelanta ${rescue.toLocaleString('es-ES')} € (no mueres; se cobra 10% en tus ganancias).`;
+  }
+  checkBillsAfterRound();
+  render();
+}
+
+function deal(){
+  state.bet = Math.max(1, Math.min(state.bet, state.money));
+  state.money -= state.bet;
+  state.player = [drawCard(), drawCard()];
+  state.dealer = [drawCard(), drawCard()];
+  state.hideDealer = true;
+  state.phase = 'player';
+  state.msg = `Mano en juego (${state.bet.toLocaleString('es-ES')} €). ¿Pedir, plantarse o doblar?`;
+
+  if(handValue(state.player) === 21){
+    finishRound('blackjack');
+    return;
+  }
+  render();
+}
+
+function dealerTurn(){
+  state.hideDealer = false;
+  while(handValue(state.dealer) < 17){
+    state.dealer.push(drawCard());
+  }
+  const p = handValue(state.player);
+  const d = handValue(state.dealer);
+  if(d > 21 || p > d) finishRound('win');
+  else if(p === d) finishRound('push');
+  else finishRound('lose');
+}
+
+$('betRow').addEventListener('click', e => {
+  const b = e.target.closest('button[data-bet]');
+  if(!b) return;
+  state.bet = Number(b.dataset.bet);
+  render();
+});
+
+$('dealBtn').onclick = deal;
+
+$('hitBtn').onclick = () => {
+  state.player.push(drawCard());
+  const p = handValue(state.player);
+  if(p > 21){
+    state.busts++;
+    state.hideDealer = false;
+    state.handsPlayed++;
+    state.handsInBill++;
+    state.msg = `💥 Te pasaste (${p}). Pierdes ${state.bet.toLocaleString('es-ES')} €.`;
+    state.phase = 'bet';
+    if(state.money <= 0){
+      const rescue = Math.max(25, Math.round(currentBill()[1] * 0.15));
+      state.loan += rescue;
+      state.money = rescue;
+      state.msg += ` 🏦 Rescate del prestamista: +${rescue.toLocaleString('es-ES')} € (10% por ronda hasta saldar).`;
+    }
+    checkBillsAfterRound();
+  } else if(p === 21){
+    dealerTurn();
+    return;
+  }
+  render();
+};
+
+$('standBtn').onclick = dealerTurn;
+
+$('doubleBtn').onclick = () => {
+  if(state.money < state.bet) return;
+  state.money -= state.bet;
+  state.bet *= 2;
+  state.player.push(drawCard());
+  if(handValue(state.player) > 21){
+    state.busts++;
+    state.hideDealer = false;
+    state.handsPlayed++;
+    state.handsInBill++;
+    state.msg = `💥 Doblado y pasado (${handValue(state.player)}). Pierdes ${state.bet.toLocaleString('es-ES')} €.`;
+    state.phase = 'bet';
+    if(state.money <= 0){
+      const rescue = Math.max(25, Math.round(currentBill()[1] * 0.15));
+      state.loan += rescue;
+      state.money = rescue;
+      state.msg += ` 🏦 Rescate del prestamista: +${rescue.toLocaleString('es-ES')} € (10% por ronda hasta saldar).`;
+    }
+    checkBillsAfterRound();
+    render();
+    return;
+  }
+  dealerTurn();
+};
+
+$('nextChapBtn').onclick = () => {
+  state.ch++;
+  state.billIdx = 0;
+  state.handsInBill = 0;
+  $('modalBg').classList.remove('show');
+  state.msg = `¡Arranca el Capítulo ${state.ch+1}! Nuevas deudas infinitas.`;
+  render();
+};
+
+$('loanBtn').onclick = () => {
+  if(state.loan > 0){
+    const payAmt = Math.min(state.money, state.loan);
+    state.money -= payAmt;
+    state.loan -= payAmt;
+    state.loanCutPaid += payAmt;
+    state.msg = `🏦 Pagaste ${payAmt.toLocaleString('es-ES')} € al prestamista. Pendiente: ${state.loan.toLocaleString('es-ES')} €.`;
+    render();
+    return;
+  }
+  const rescue = Math.max(25, Math.round(currentBill()[1] * 0.15));
+  state.loan += rescue;
+  state.money += rescue;
+  state.msg = `🏦 Pediste ${rescue.toLocaleString('es-ES')} € al prestamista (10% de cada ganancia hasta pagar).`;
+  render();
+};
+
+$('resetBtn').onclick = () => {
+  location.reload();
+};
+
+render();
+</script></body></html>
