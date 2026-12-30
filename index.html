@@ -49,21 +49,22 @@ const U={
  spawn:['🐛','Código heredado','+2 bichos en pantalla',1,0,'dmg',10,15,1.6],
  area:['⭕','Monitor grande','Más radio de golpe',0,-1,'dmg',6,30,2],
  speed:['⚡','Atajos de teclado','Golpeas un 12 % más rápido',0,1,'dmg',6,35,2],
- value:['💰','Tarifa senior','+25 % de dinero por insecto',2,0,'spawn',12,45,1.7],
- gold:['🌟','Bicho dorado','Aparecen dorados (1 %, +0,5 % por nivel) (valen x5)',2,-1,'value',6,90,1.9],
+ value:['💰','Tarifa senior','+25 % de dinero por insecto',2,0,'spawn',12,55,1.8],
+ gold:['🌟','Bicho dorado','Aparecen dorados (1 %, +0,5 % por nivel) (valen x5)',2,-1,'value',6,110,2],
  crit:['💥','Depurador','+10 % de daño triple',-1,-1,'area',5,100,2],
  auto:['🍯','Miel pegajosa','Los bichos cerca de la raqueta van un 12 % más lentos por nivel',0,2,'speed',5,200,2],
- gval:['👑','Oro puro','Los dorados valen +0,5 veces más',3,-1,'gold',4,120,2],
- tip:['🫙','Bote de propinas','+5 % extra al acabar la ronda',2,1,'value',5,80,1.9],
+ gval:['👑','Oro puro','Los dorados valen +0,5 veces más',3,-1,'gold',4,150,2.1],
+ tip:['🫙','Bote de propinas','+2 % extra al acabar la ronda',2,1,'value',5,95,2],
  boss:['🗡','Cazacolosos','+50 % de daño a los colosos',-2,-1,'crit',5,150,2],
-force:['💪','Brazo fuerte','+8 % de daño por nivel',-2,0,'stam',10,40,1.7],
- combo:['🔥','Racha','Cada insecto eliminado en la ronda da +0,5 % de dinero por nivel (máx. 50 %)',-1,1,'speed',5,120,1.9],
+ force:['💪','Brazo fuerte','+8 % de daño por nivel',-2,0,'stam',10,40,1.7],
+ combo:['🔥','Racha','Cada insecto eliminado en la ronda da +0,5 % de dinero por nivel (máx. 50 %)',-1,1,'speed',5,140,2],
  double:['👯','Doble golpe','6 % de pegar dos veces',1,1,'speed',5,150,2],
  exec:['☠','Remate','Elimina a los insectos con menos del 10 % de vida por nivel',-1,-2,'crit',3,400,2.2],
- lucky:['🍀','Trébol','4 % de que un insecto pague doble',1,-2,'area',5,100,2],
- nest:['🥚','Nido','Los insectos raros salen más',1,-1,'spawn',5,90,1.9],
- track:['👁','Rastreador','Los colosos salen un 25 % más',-3,-1,'boss',4,500,2.2],
+ lucky:['🍀','Trébol','4 % de que un insecto pague doble',1,-2,'area',5,120,2],
+ nest:['🥚','Nido','Los insectos raros salen más',1,-1,'spawn',5,110,2],
+ track:['👁','Rastreador','Los colosos salen un 25 % más',-3,-1,'boss',4,550,2.2],
  chain:['🔗','Rayo en cadena','15 % de alcanzar a otro bicho',3,0,'value',5,350,2]};
+const INCOME_U=new Set(['value','gold','gval','tip','combo','lucky','nest','track']);
 // capítulo: título, historia, facturas
 const CH=[
 ['La cocina de la abuela','Heredas la casa de la abuela Rosa: llena de bichos y con recibos sin pagar. Tu primera arma es su vieja raqueta.',['Luz','Agua','Gas','Internet','Impuesto de herencia']],
@@ -73,20 +74,22 @@ const CH=[
 ['La torre de FumiCorp','Con las pruebas en la mano, entras en la fábrica de plagas. Acaba con la infestación y salva el barrio.',['Entrada','Notario','Auditoría','Indemnizaciones','Recompra de la casa']]];
 const K=[1,4,15,50,160],HP=[2,2.15,2.6,2.55,2.7],STARS=[3,5,8,12],FRAC=[.0005,.0008,.0012,.0017,.0025,.0035,.005,.008,.013,.02],UNL=[0,.0004,.001,.0022,.0045,.009,.018,.035,.07,.14,.28,.5];
 let GOAL=400000,BILLS;
-const BASE=[28,40,57,80,130,220,360,600,1100,1800],EASE=[1.2,1,.75,.6,.45];
-const HARD=[2,2.8,4.8,11,20];
+const BASE=[24,36,54,82,135,235,395,675,1220,2050];
+const EASE=[1.15,1.28,.9,.72,.55];
+const HARD=[1.8,3.2,5.6,12.5,22];
 const M=()=>K[S.ch]*EASE[S.ch];
 const goal=()=>GOAL*K[S.ch],unl=()=>UNL.filter(f=>S.total>=f*goal()).length;
 const setCh=()=>BILLS=FRAC.map((f,i)=>[CH[S.ch][2][i%5]+(i>4?' (2.º mes)':''),Math.round(BASE[i]*M()*(1+(HARD[S.ch]-1)*Math.min(1,i/5)))]);
 // mejoras permanentes: nombre, efecto, máximo
 const PERM={money:['Herencia','+30 % de dinero',8],dmg:['Pulso de la abuela','+25 % de daño',8],time:['Siesta','+2 s por ronda',5],racket:['Raqueta heredada','Empiezas cada capítulo con una raqueta mejor',3]};
 const P=k=>S.perm[k]||0;
-const fresh=()=>({worn:[],items:[],bj:false,loan:0,broke:false,res:null,cups:false,ach:[],bd:0,bt:0,bs:0,prizes:[],opts:null,bonus:0,ch:0,perm:{},seen:-1,won:false,total:0,stars:0,ham:0,money:0,lv:{},bill:0,left:6,debt:0});
+const fresh=()=>({worn:[],items:[],bj:false,loan:0,broke:false,res:null,cups:false,cupsRound:0,round:0,ach:[],bd:0,bt:0,bs:0,prizes:[],opts:null,bonus:0,ch:0,perm:{},seen:-1,won:false,total:0,stars:0,ham:0,money:0,lv:{},bill:0,left:6,debt:0});
 let S=fresh();try{Object.assign(S,JSON.parse(localStorage.bichos4))}catch{}
 if(S.perm.start){const n=S.perm.start;S.stars+=n*(n+1)/2;delete S.perm.start}
 setCh();S.left=Math.min(S.left,6);
 const save=()=>{try{localStorage.bichos4=JSON.stringify(S)}catch{}};
-const L=k=>S.lv[k]||0,cost=k=>Math.round(U[k][7]*2*M()*U[k][8]**L(k));
+const L=k=>S.lv[k]||0;
+const cost=k=>Math.round(U[k][7]*2.4*M()*(INCOME_U.has(k)?1.35:1)*U[k][8]**L(k));
 // nombre, precio, daño x, segundos entre golpes, color
 const HAM=[['Raqueta de juguete',0,1,.8,0xe4573d],['Raqueta a pilas',30,1.5,.73,0xc99a5b],['Raqueta de camping',90,2,.66,0x4caf6a],['Raqueta recargable',220,2.7,.59,0x9aa7b0],['Raqueta de cobre',500,3.5,.53,0xd07a3c],['Raqueta de oro',1000,4.5,.47,0xffc93c],['Raqueta de zafiro',2000,5.8,.42,0x3d6fe0],['Raqueta tormenta',3500,7.2,.37,0x5fe0ff],['Raqueta de plasma',6000,9,.32,0x9b6bff],['Raqueta de la abuela',11000,13,.27,0xff7ac8]];
 function pay(){
@@ -94,7 +97,7 @@ function pay(){
  S.money-=due();if(S.left>1&&!S.debt)S.prizes.push({m:2,v:due()});S.bill++;S.left=4;S.debt=0;return true;
 }
 // premios al pagar: el doble si te adelantas
-const PRIZE={money:['💰 Propina',m=>`+${4*m} % de dinero`,m=>S.bonus+=.04*m],dmg:['🔋 Pilas nuevas',m=>`+${6*m} % de daño`,m=>S.bd+=.06*m],time:['⏱ Prórroga',m=>`+${m/2} s por ronda`,m=>S.bt+=m/2],speed:['⚡ Muñeca ágil',m=>`+${2.5*m} % de velocidad`,m=>S.bs+=.025*m],cash:['🎁 Reembolso',(m,v)=>`Recuperas ${Math.round(v*.2*m)} €`,(m,v)=>S.money+=Math.round(v*.2*m)]};
+const PRIZE={money:['💰 Propina',m=>`+${4*m} % de dinero`,m=>S.bonus+=.04*m],dmg:['🔋 Pilas nuevas',m=>`+${6*m} % de daño`,m=>S.bd+=.06*m],time:['⏱ Prórroga',m=>`+${m/2} s por ronda`,m=>S.bt+=m/2],speed:['⚡ Muñeca ágil',m=>`+${2.5*m} % de velocidad`,m=>S.bs+=.025*m],cash:['🎁 Reembolso',(m,v)=>`Recuperas ${Math.round(v*.1*m)} €`,(m,v)=>S.money+=Math.round(v*.1*m)]};
 const price=i=>HAM[i][1]*1.2*M();
 const due=()=>Math.round(BILLS[S.bill]?.[1]*(1+.2*S.debt));
 let run=false,bugs=[],stam=0,cd=0,autoT=0,earned=0,m={x:0,z:0},last=0;
@@ -217,7 +220,7 @@ function resize(){
 addEventListener('resize',resize);
 function hud(){
  $('money').textContent='💰 '+S.money+' €';
- $('bill').textContent=BILLS[S.bill]?`🧾 ${due()} € en ${S.left} r.`:'🧾 Sin deudas';
+ $('bill').textContent=BILLS[S.bill]?`🧾 ${due()} € en ${S.left} r.`:'🧾 Facturas al día';
  $('stam').textContent=run?`⏱ ${Math.max(0,Math.ceil(stam))} s`:`★ ${S.stars}`;
 }
 function tree(){
@@ -262,7 +265,7 @@ function hit(b,d){
  b.hp-=d;if(b.hp>0&&b.t<12&&b.hp<=b.max*.1*L('exec'))b.hp=0;pop(b,b.t>11?`❤ ${Math.max(0,Math.ceil(b.hp))}`:'-'+String(d).replace('.',','),b.t>11?'#ff7ac8':'#fff');b.o.scale.setScalar(1.35);
  if(b.hp>0||b.dead)return;
  b.dead=true;scene.remove(b.o);
- kills++;const v=Math.floor(Math.random()+(1+Math.min(.5,.005*L('combo')*kills))*(Math.random()<.04*L('lucky')?2:1)*BUGS[b.t][3]*1.625*(1+.25*L('value'))*(b.gold?5+.5*L('gval'):1)*(1+.25*has('ring'))*(1+.15*has('silver'))*(1+fx('money'))*(1+.3*P('money'))*(1+S.bonus)*K[S.ch]);S.total+=v;check();if(b.t>11)award(b.t);
+ kills++;const v=Math.floor(Math.random()+(1+Math.min(.5,.005*L('combo')*kills))*(Math.random()<.04*L('lucky')?2:1)*BUGS[b.t][3]*.65*(1+.25*L('value'))*(b.gold?5+.5*L('gval'):1)*(1+.25*has('ring'))*(1+.15*has('silver'))*(1+fx('money'))*(1+.3*P('money'))*(1+S.bonus)*K[S.ch]);S.total+=v;check();if(b.t>11)award(b.t);
  S.money+=v;earned+=v;pop(b,'+'+v+' €','#ffc93c');
 }
 let had;
@@ -297,13 +300,12 @@ const JEWELS=[['ring','Anillo de oro','+25 % de dinero',3000,'#ffc93c'],['bolt',
 const has=id=>S.worn.includes(id)?1:0;
 let kills=0;
 function start(){
- kills=0;
-
+ kills=0;S.round=(S.round||0)+1;
  nav();had=unl();resize();bugs.forEach(b=>scene.remove(b.o));
  run=true;bugs=[];check();showGear();zapT=0;earned=0;cd=0;autoT=0;stam=15+3*L('stam')+2*P('time')+S.bt+fx('time')+3*has('leather');frame.material.color.set(HAM[S.ham][4]);hud();
 }
 function end(){
- run=false;const extraTip=Math.round(earned*.05*L('tip'));S.money+=extraTip;S.total+=extraTip;S.res={e:earned+extraTip};S.cups=false;S.bj=false;save();nav('result');
+ run=false;const extraTip=Math.round(earned*.02*L('tip'));S.money+=extraTip;S.total+=extraTip;S.res={e:earned+extraTip};S.cups=false;S.bj=false;save();nav('result');
 }
 function settle(){
  note=`Has ganado ${S.res.e} €.`;S.res=null;
@@ -311,7 +313,7 @@ function settle(){
   const name=BILLS[S.bill][0];
   if(pay())note+=` Factura pagada: ${name}.`;else{S.broke=true;S.left=0}
  }
- if(S.ch===4&&S.total>=goal()&&!S.won&&!S.broke&&!S.loan){S.won=true;save();return nav('end')}
+ if(S.ch===4&&S.bill>=BILLS.length&&!S.won&&!S.broke&&!S.loan){S.won=true;save();return nav('end')}
  save();nav('menu');
 }
 function toast(text){
@@ -367,7 +369,8 @@ $('tree').onpointerdown=e=>{if(!e.target.closest('button'))drag={x:e.clientX-pan
 onpointerup=()=>drag=null;
 onpointermove=e=>{if(!drag)return;pan={x:e.clientX-drag.x,y:e.clientY-drag.y};$('world').style.transform=`translate(${pan.x}px,${pan.y}px)`};
 const btn=(act,html,off,cls='')=>`<button data-a="${act}" class="${cls}" ${off?'disabled':''}>${html}</button>`;
-const ready=()=>S.ch<4&&S.total>=goal()&&!S.loan;
+const billsDone=()=>S.bill>=BILLS.length;
+const ready=()=>S.ch<4&&billsDone()&&!S.loan;
 let cup=null,bj=null;
 const SUITS=['🐞','🐝','🦗','🪰'],RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const draw=()=>({r:Math.random()*13|0,s:SUITS[Math.random()*4|0]});
@@ -390,7 +393,8 @@ function shuffle(){
  };
  setTimeout(()=>{if(cup!==c)return;$('cup'+cup.ball).textContent='🥤';move()},1200);
 }
-const bar=()=>`<progress max="${goal()}" value="${S.total}" style="width:100%"></progress><small style="text-align:center">Meta del capítulo: ${Math.min(S.total,goal())} / ${goal()} €</small>`;
+const cupsUsedThisRound=()=>S.cupsRound===S.round;
+const bar=()=>`<progress max="${BILLS.length}" value="${S.bill}" style="width:100%"></progress><small style="text-align:center">Facturas pagadas: ${S.bill} / ${BILLS.length}</small>`;
 function handSvg(){
  const worn=JEWELS.filter(j=>has(j[0])),rings=worn.filter(j=>!j[5]),band=worn.find(j=>j[5]);
  const fingers=[[52,45],[88,22],[124,30],[160,55]];
@@ -403,16 +407,16 @@ const SCREENS={
  relics:()=>`<h2>Reliquias: ${CH[S.ch][0]}</h2><p style="text-align:center">Cada capítulo tiene las suyas. Se colocan en la mesa.</p>`+RELICS[S.ch].map((r,i)=>{const own=S.items.includes(rid(i));return btn('item'+i,`${r[0]}<br><small>${r[1]}. ${own?'En tu mesa':itemCost(i)+' €'}</small>`,own||S.money<itemCost(i))}).join(''),
  result:()=>{const r=S.res;return `<h2>Ronda terminada</h2>${r.flip?`<div class="coin">🪙</div><p style="text-align:center">${r.flip}</p>`:''}<div class="card big"><span>Has ganado</span><span>${r.e} €</span></div>${r.flip?'':btn('flip','🪙 Doble o nada<br><small>Cara: ganas el doble. Cruz: pierdes lo de esta ronda</small>',!r.e)}${btn('next','Continuar',0,'big')}`},
  broke:()=>`<h2>No puedes pagar</h2><div class="card"><span>${BILLS[S.bill][0]}</span><span>${due()} €, tienes ${S.money} €</span></div>${btn('call',S.loan?'📞 Prestamista<br><small>Ya le debes dinero: no presta más</small>':`📞 Llamar al prestamista<br><small>Te quedas a 0, él pone el resto y le deberás ${Math.ceil((due()-S.money)*1.15)} €</small>`,S.loan,'big')}${btn('restart',sure?'¿Seguro? Pierdes todo. Pulsa otra vez':'↺ Renacer desde el inicio',0,'big')}`,
- cups:()=>cup?`<h2>Los vasos</h2><p id="cupmsg" style="text-align:center">No pierdas de vista la bola</p><div class="cups">${[0,1,2].map(i=>`<button id="cup${i}" data-a="cup${i}" style="left:${i*35}%">${i===cup.ball?'⚪':'🥤'}</button>`).join('')}</div>`:`<h2>Los vasos</h2><p style="text-align:center">Acierta el vaso y recibes el triple. Cuanto más apuestes, más rápido y más cambios.</p>${[10,25,50,100].map(p=>{const v=Math.floor(S.money*p/100);return btn('bet'+p,`Apostar ${v} € (${p} %)`,v<1)}).join('')}<p style="text-align:center">${cupNote}</p>`,
+ cups:()=>cup?`<h2>Los vasos</h2><p id="cupmsg" style="text-align:center">No pierdas de vista la bola</p><div class="cups">${[0,1,2].map(i=>`<button id="cup${i}" data-a="cup${i}" style="left:${i*35}%">${i===cup.ball?'⚪':'🥤'}</button>`).join('')}</div>`:`<h2>Los vasos</h2><p style="text-align:center">Solo 1 partida por ronda. Acierta el vaso y recibes el triple.</p>`+(cupsUsedThisRound()?`<p style="text-align:center">Ya jugaste a los vasos en esta ronda. Caza insectos para jugar otra vez.</p>`:[10,25,50,100].map(p=>{const v=Math.floor(S.money*p/100);return btn('bet'+p,`Apostar ${v} € (${p} %)`,v<1)}).join(''))+`<p style="text-align:center">${cupNote}</p>`,
  logros:()=>`<h2>Logros ${S.ach.length}/${BUGS.length}</h2><div class="grid">${BUGS.map((f,i)=>`<div class="card"><span>${S.ach.includes(i)?'🏆 '+f[0]:'🔒 ???'}</span></div>`).join('')}</div>`,
  prize:()=>{const p=S.prizes[0];if(!S.opts){S.opts=Object.keys(PRIZE).sort(()=>Math.random()-.5).slice(0,3);save()}return `<h2>Elige tu premio</h2><p style="text-align:center">Por pagar antes de tiempo</p>`+S.opts.map((k,i)=>btn('q'+i,`${PRIZE[k][0]}<br><small>${PRIZE[k][1](p.m,p.v)}</small>`,0,'big')).join('')},
  story:()=>`<h2>Capítulo ${S.ch+1}: ${CH[S.ch][0]}</h2><div class="card">${CH[S.ch][1]}</div>${btn('menu','Continuar',0,'big')}`,
  end:()=>`<h2>¡La casa es tuya!</h2><div class="card">Ramiro acaba ante el juez, FumiCorp cierra y el barrio vuelve a dormir tranquilo. En el último cajón, la abuela te dejó una nota: «Sabía que podrías».</div>${btn('menu','Seguir jugando')}`,
- menu:()=>`<h2>${CH[S.ch][0]}</h2>${bar()}<p style="text-align:center">${note}</p>${btn('play','▶ Cazar insectos',0,'big')}${btn('bills',S.money>=due()?'🧾 ¡Pagar factura!':'🧾 Facturas')}<h3>Mejoras</h3><div class="grid">${btn('tree','🌳 Árbol')}${btn('shop','🏸 Raquetas')}${btn('relics','🕯 Reliquias')}${btn('hand','✋ Tu mano')}</div><h3>Apuestas</h3><div class="grid">${btn('cups','🥤 Los vasos')}${btn('bj','🃏 Blackjack')}</div><hr><div class="grid">${btn('bugs','🐞 Insectos')}${btn('logros','🏆 Logros')}${btn('story','📖 Historia')}${btn('rebirth',ready()?'★ ¡Renacer ya!':'★ Renacimiento')}</div>`,
+ menu:()=>`<h2>${CH[S.ch][0]}</h2>${bar()}<p style="text-align:center">${note}</p>${btn('play','▶ Cazar insectos',0,'big')}${btn('bills',S.bill<BILLS.length&&S.money>=due()?'🧾 ¡Pagar factura!':'🧾 Facturas')}<h3>Mejoras</h3><div class="grid">${btn('tree','🌳 Árbol')}${btn('shop','🏸 Raquetas')}${btn('relics','🕯 Reliquias')}${btn('hand','✋ Tu mano')}</div><h3>Apuestas</h3><div class="grid">${btn('cups',cupsUsedThisRound()?'🥤 Vasos (usados)':'🥤 Los vasos')}${btn('bj','🃏 Blackjack')}</div><hr><div class="grid">${btn('bugs','🐞 Insectos')}${btn('logros','🏆 Logros')}${btn('story','📖 Historia')}${btn('rebirth',ready()?'★ ¡Renacer ya!':'★ Renacimiento')}</div>`,
  bills:()=>`<h2>Facturas</h2>${S.loan?`<div class="card"><span>Prestamista</span><span>${S.loan} €</span></div>${btn('loan','Devolver préstamo',S.money<S.loan)}`:''}<p style="text-align:center">Si pagas antes del último día y sin recargo, eliges 1 de 3 premios.</p><p style="text-align:center">Activos: +${Math.round(S.bonus*100)} % dinero, +${Math.round(S.bd*100)} % daño, +${S.bt} s, +${Math.round(S.bs*100)} % velocidad</p>`+BILLS.map((f,i)=>`<div class="card"><span>${f[0]}<br><small>${i===S.bill?`Vence en ${S.left} ronda(s)`:i<S.bill?'Al día':'Próximamente'}</small></span><span>${i===S.bill?due():f[1]} €</span>${i<=S.bill?`<span class="stamp ${i<S.bill?'':'no'}">${i<S.bill?'Pagada':'Pendiente'}</span>`:''}</div>${i===S.bill?btn('pay',`Pagar ${due()} €<br><small>${S.left>1&&!S.debt?'Con premio':'Sin premio: '+(S.debt?'vas con recargo':'es el último día')}</small>`,S.money<due()):''}`).join(''),
  shop:()=>'<h2>Raquetas</h2>'+HAM.map((h,i)=>btn('r'+i,`${h[0]}<br><small>Daño x${h[2]}. ${i===S.ham?'En uso':i<S.ham?'Superada':price(i)+' €'}</small>`,i!==S.ham+1||S.money<price(i))).join(''),
- bugs:()=>'<h2>Insectos</h2>'+BUGS.slice(0,12).map((f,i)=>`<div class="card"><span>${i<unl()?f[0]:'???'}</span><small>${i<unl()?`Vida ${Math.ceil(f[2]*HP[S.ch])}, da ${Math.round(f[3]*1.625*K[S.ch])} €. Sale el ${Math.max(1,Math.round(100*weights()[i]/weights().reduce((a,b)=>a+b)))} %`:`Aparece al ganar ${Math.round(UNL[i]*goal())} €`}</small></div>`).join('')+Object.entries(RARE).map(([k,[p,need]])=>`<div class="card"><span>★ ${unl()>=need?BUGS[k][0]:'???'}</span><small>${unl()>=need?`Vida ${Math.ceil(BUGS[k][2]*HP[S.ch])}, botín enorme. Muy raro`:`Coloso: aparece con ${need} insectos`}</small></div>`).join(''),
- rebirth:()=>`<h2>Renacimiento ${S.ch}/4</h2><p>${S.ch<4?`Al llegar a la meta pasas de capítulo, ganas ${STARS[S.ch]} ★ y reinicias dinero, mejoras, raqueta y facturas.`:'Ya estás en el último capítulo.'}${S.loan?' Primero devuelve el préstamo.':''}</p>${S.ch<4?btn('again',sure?'¿Seguro? Pulsa otra vez':'Renacer',!ready(),'big'):''}<p style="text-align:center">Tienes ${S.stars} ★</p>${Object.entries(PERM).map(([k,p])=>btn('p'+k,`${p[0]} ${P(k)}/${p[2]}<br><small>${p[1]}. Cuesta ${P(k)+1} ★</small>`,P(k)>=p[2]||S.stars<=P(k))).join('')}${btn('wipe',wipe?'¿Borrar todo? Pulsa otra vez':'Borrar partida')}`
+ bugs:()=>'<h2>Insectos</h2>'+BUGS.slice(0,12).map((f,i)=>`<div class="card"><span>${i<unl()?f[0]:'???'}</span><small>${i<unl()?`Vida ${Math.ceil(f[2]*HP[S.ch])}, da ${Math.round(f[3]*.65*K[S.ch])} €. Sale el ${Math.max(1,Math.round(100*weights()[i]/weights().reduce((a,b)=>a+b)))} %`:`Aparece al ganar ${Math.round(UNL[i]*goal())} €`}</small></div>`).join('')+Object.entries(RARE).map(([k,[p,need]])=>`<div class="card"><span>★ ${unl()>=need?BUGS[k][0]:'???'}</span><small>${unl()>=need?`Vida ${Math.ceil(BUGS[k][2]*HP[S.ch])}, botín enorme. Muy raro`:`Coloso: aparece con ${need} insectos`}</small></div>`).join(''),
+ rebirth:()=>`<h2>Renacimiento ${S.ch}/4</h2><p>${S.ch<4?`Al pagar todas las facturas pasas de capítulo, ganas ${STARS[S.ch]} ★ y reinicias dinero, mejoras, raqueta y facturas.`:'Ya estás en el último capítulo.'}${S.loan?' Primero devuelve el préstamo.':''}</p>${S.ch<4?btn('again',sure?'¿Seguro? Pulsa otra vez':'Renacer',!ready(),'big'):''}<p style="text-align:center">Tienes ${S.stars} ★</p>${Object.entries(PERM).map(([k,p])=>btn('p'+k,`${p[0]} ${P(k)}/${p[2]}<br><small>${p[1]}. Cuesta ${P(k)+1} ★</small>`,P(k)>=p[2]||S.stars<=P(k))).join('')}${btn('wipe',wipe?'¿Borrar todo? Pulsa otra vez':'Borrar partida')}`
 };
 let cupNote='',note='Aplasta insectos y paga tus facturas.',sure,wipe,view;
 function nav(v){
@@ -444,8 +448,9 @@ $('screen').onclick=e=>{
  if(a==='restart'){if(!sure){sure=true;return nav('broke')}S=fresh();setCh();note='Empiezas desde cero.';save();return nav('story')}
  if(a==='loan'&&S.money>=S.loan){S.money-=S.loan;S.loan=0;save();return nav('bills')}
  if(a.startsWith('bet')){
+  if(cupsUsedThisRound())return nav('cups');
   const bet=Math.floor(S.money*a.slice(3)/100);if(bet<1)return;
-  S.money-=bet;S.cups=true;cup={bet,ball:Math.random()*3|0,pos:[0,1,2]};save();nav('cups');return shuffle();
+  S.money-=bet;S.cups=true;S.cupsRound=S.round;cup={bet,ball:Math.random()*3|0,pos:[0,1,2]};save();nav('cups');return shuffle();
  }
  if(a.startsWith('cup')&&a!=='cups'&&cup?.pick){
   const won=+a.slice(3)===cup.ball;if(won)S.money+=3*cup.bet;
