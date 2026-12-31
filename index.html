@@ -47,38 +47,38 @@ h2{color:var(--gold);text-align:center;font-size:28px}
 const $=id=>document.getElementById(id);
 // id: [icono, nombre, efecto, x, y, padre, máximo, coste, multiplicador]
 const U={
- dmg:['🔋','Voltaje','+0,77 de daño',0,0,null,15,6,1.5],
- stam:['☕','Café','+3 segundos por ronda',-1,0,'dmg',5,10,1.55],
- spawn:['🐛','Código heredado','+2 bichos en pantalla',1,0,'dmg',10,12,1.55],
- area:['⭕','Monitor grande','Más radio de golpe',0,-1,'dmg',6,24,1.8],
- speed:['⚡','Atajos de teclado','Golpeas un 12 % más rápido',0,1,'dmg',6,28,1.8],
- value:['💰','Tarifa senior','+16 % de dinero por insecto',2,0,'spawn',12,40,1.7],
- gold:['🌟','Bicho dorado','Aparecen dorados (1 %, +0,5 % por nivel) (valen x5)',2,-1,'value',6,85,1.85],
- crit:['💥','Depurador','+7,7 % de daño triple',-1,-1,'area',5,80,1.85],
- auto:['🍯','Miel pegajosa','Los bichos cerca de la raqueta van un 12 % más lentos por nivel',0,2,'speed',5,140,1.9],
- gval:['👑','Oro puro','Los dorados valen +0,33 veces más',3,-1,'gold',4,120,1.9],
- tip:['🫙','Bote de propinas','+1,3 % extra al acabar la ronda',2,1,'value',5,75,1.85],
- boss:['🗡','Cazacolosos','+38 % de daño a los colosos',-2,-1,'crit',5,120,1.9],
- force:['💪','Brazo fuerte','+6 % de daño por nivel',-2,0,'stam',10,32,1.6],
- combo:['🔥','Racha','Cada insecto eliminado en la ronda da +0,33 % de dinero por nivel (máx. 33 %)',-1,1,'speed',5,110,1.85],
- double:['👯','Doble golpe','4,6 % de pegar dos veces',1,1,'speed',5,120,1.85],
- exec:['☠','Remate','Elimina a los insectos con menos del 10 % de vida por nivel',-1,-2,'crit',3,280,2],
- lucky:['🍀','Trébol','2,6 % de que un insecto pague doble',1,-2,'area',5,95,1.85],
- nest:['🥚','Nido','Los insectos raros salen más',1,-1,'spawn',5,85,1.85],
- track:['👁','Rastreador','Los colosos salen un 25 % más',-3,-1,'boss',4,380,2],
- chain:['🔗','Rayo en cadena','15 % de alcanzar a otro bicho',3,0,'value',5,250,1.9],
- grace:['⏳','Prórroga hábil','+1 ronda de margen en facturas',-3,0,'force',3,90,1.8],
- audit:['📉','Auditoría','Reduce un 15 % el recargo de facturas',2,2,'tip',4,110,1.8],
- critd:['🔬','Análisis fino','El daño triple pega todavía más (+0,4 veces)',-2,-2,'crit',4,150,1.9],
- wide:['🕸','Red ancha','Más radio de golpe',0,-2,'area',5,130,1.85],
- sprint:['🏁','Entrega urgente','+15 % de daño en los últimos 5 segundos',0,3,'auto',5,160,1.85],
- over:['🌙','Horas extra','3 % de que un insecto dé +0,5 s (máx. 10 s por ronda)',-2,1,'force',4,140,1.9],
- splash:['💣','Onda expansiva','8 % de que un insecto al morir dañe a los cercanos',3,1,'chain',5,260,1.85],
- bounty:['🏆','Trofeo de caza','Los colosos pagan un 20 % más',-3,-2,'track',4,400,1.9],
- first:['🥊','Primer aviso','+20 % de daño a insectos con toda la vida',1,2,'double',4,170,1.85],
- frenzy:['🫖','Cafetera doble','Golpeas un 4 % más rápido',-2,2,'combo',5,180,1.85],
- goldx:['✨','Brillo','+0,3 % de bichos dorados',3,-2,'gval',5,200,1.9],
- cashback:['🧾','Desgravación','Al pagar una factura recuperas un 3 %',3,2,'audit',4,190,1.85]};
+ dmg:['🔋','Voltaje','+0,2 de daño',0,0,null,15,6,1.65],
+ stam:['☕','Café','+1 segundo por ronda',-1,0,'dmg',5,10,1.7],
+ spawn:['🐛','Código heredado','+1 bicho en pantalla',1,0,'dmg',8,12,1.7],
+ area:['⭕','Monitor grande','Un poco más de radio de golpe',0,-1,'dmg',6,24,1.9],
+ speed:['⚡','Atajos de teclado','Golpeas un 4 % más rápido',0,1,'dmg',6,28,1.9],
+ value:['💰','Tarifa senior','+4 % de dinero por insecto',2,0,'spawn',12,40,1.85],
+ gold:['🌟','Bicho dorado','Aparecen dorados (0,3 %, +0,15 % por nivel) (valen x2,5)',2,-1,'value',6,85,2],
+ crit:['💥','Depurador','+2 % de daño doble',-1,-1,'area',5,80,2],
+ auto:['🍯','Miel pegajosa','Los bichos cerca de la raqueta van un 4 % más lentos por nivel',0,2,'speed',5,140,2.05],
+ gval:['👑','Oro puro','Los dorados valen +0,1 veces más',3,-1,'gold',4,120,2.05],
+ tip:['🫙','Bote de propinas','+0,4 % extra al acabar la ronda',2,1,'value',5,75,2],
+ boss:['🗡','Cazacolosos','+10 % de daño a los colosos',-2,-1,'crit',5,120,2.05],
+ force:['💪','Brazo fuerte','+1,5 % de daño por nivel',-2,0,'stam',10,32,1.75],
+ combo:['🔥','Racha','Cada insecto eliminado en la ronda da +0,1 % de dinero por nivel (máx. 10 %)',-1,1,'speed',5,110,2],
+ double:['👯','Doble golpe','1,5 % de pegar dos veces',1,1,'speed',5,120,2],
+ exec:['☠','Remate','Elimina a los insectos con menos del 3 % de vida por nivel',-1,-2,'crit',3,280,2.15],
+ lucky:['🍀','Trébol','0,8 % de que un insecto pague doble',1,-2,'area',5,95,2],
+ nest:['🥚','Nido','Los insectos raros salen un poco más',1,-1,'spawn',5,85,2],
+ track:['👁','Rastreador','Los colosos salen un 8 % más',-3,-1,'boss',4,380,2.15],
+ chain:['🔗','Rayo en cadena','5 % de alcanzar a otro bicho',3,0,'value',5,250,2.05],
+ grace:['⏳','Prórroga hábil','+1 ronda de margen en facturas',-3,0,'force',2,90,2],
+ audit:['📉','Auditoría','Reduce un 5 % el recargo de facturas',2,2,'tip',4,110,1.95],
+ critd:['🔬','Análisis fino','El daño crítico pega un poco más (+0,15 veces)',-2,-2,'crit',4,150,2.05],
+ wide:['🕸','Red ancha','Un poco más de radio de golpe',0,-2,'area',5,130,2],
+ sprint:['🏁','Entrega urgente','+5 % de daño en los últimos 5 segundos',0,3,'auto',5,160,2],
+ over:['🌙','Horas extra','1 % de que un insecto dé +0,25 s (máx. 5 s por ronda)',-2,1,'force',4,140,2.05],
+ splash:['💣','Onda expansiva','3 % de que un insecto al morir dañe a los cercanos',3,1,'chain',5,260,2],
+ bounty:['🏆','Trofeo de caza','Los colosos pagan un 6 % más',-3,-2,'track',4,400,2.05],
+ first:['🥊','Primer aviso','+6 % de daño a insectos con toda la vida',1,2,'double',4,170,2],
+ frenzy:['🫖','Cafetera doble','Golpeas un 1,5 % más rápido',-2,2,'combo',5,180,2],
+ goldx:['✨','Brillo','+0,1 % de bichos dorados',3,-2,'gval',5,200,2.05],
+ cashback:['🧾','Desgravación','Al pagar una factura recuperas un 1 %',3,2,'audit',4,190,1.95]};
 const INCOME_U=new Set(['value','gold','gval','tip','combo','lucky','nest','track']);
 // capítulo: título, historia, facturas
 const CH=[
@@ -87,16 +87,12 @@ const CH=[
 ['El huerto','Encuentras cajas con el logo de FumiCorp. El señor Ramiro suelta plagas y luego compra barato.',['Semillas','Riego','Análisis de suelo','Multa falsa','Préstamo del huerto']],
 ['El almacén del barrio','Los vecinos también reciben plagas. Te piden ayuda para reunir pruebas contra Ramiro.',['Alquiler del local','Abogada','Peritaje','Tasas del juzgado','Fianza']],
 ['La torre de FumiCorp','Con las pruebas en la mano, entras en la fábrica de plagas. Acaba con la infestación y salva el barrio.',['Entrada','Notario','Auditoría','Indemnizaciones','Recompra de la casa']]];
-const K=[1,3,8,20,50],HP=[1.3,1.6,2,2.5,3],STARS=[10,18,30,45],FRAC=[.0005,.0008,.0012,.0017,.0025,.0035,.005,.008,.013,.02],UNL=[0,.004,.01,.018,.03,.045,.065,.09,.12,.16,.2,.25,.31,.38,.46,.55,.65,.76];
+const K=[1,3,8,20,50],HP=[1.1,1.35,1.65,2,2.4],STARS=[10,18,30,45],FRAC=[.0005,.0008,.0012,.0017,.0025,.0035,.005,.008,.013,.02],UNL=[0,.004,.01,.018,.03,.045,.065,.09,.12,.16,.2,.25,.31,.38,.46,.55,.65,.76];
 let BILLS;
 const TAB=[[6,12,56,120,464,870,1392,2176,3190,5220],[54,78,290,638,1422,2784,4640,6960,10440,16530],[163,208,842,1914,4060,7830,12180,18270,26970,40600],[501,652,2466,5220,10440,20010,31900,46400,66700,104400],[1632,2088,7250,16530,31900,63800,95700,139200,191400,290000]];
 const M=()=>K[S.ch];
 const lack=()=>0;const goal=()=>Math.round(TAB[S.ch].reduce((a,b)=>a+b,0)/11.6),unl=()=>UNL.filter(f=>S.total>=f*goal()).length;
 const setCh=()=>BILLS=TAB[S.ch].map((v,i)=>[CH[S.ch][2][i%5]+(i>4?' (2.º mes)':''),v]);
-// tope de precios: ninguna mejora cuesta más de la mitad de la última factura
-// precios en proporción a la última factura del capítulo: cada cosa tiene el suyo
-// ninguna mejora cuesta más que la factura pendiente: todo se calcula como una parte de ella
-const curBill=()=>BILLS[Math.min(S.bill,BILLS.length-1)][1],part=f=>Math.max(1,Math.round(curBill()*f)),RAQ=[0,.15,.2,.26,.32,.39,.47,.55,.65,.75];
 // árbol de renacimiento: [icono, nombre, efecto, x, y, padre, máximo]. Cada nivel cuesta (nivel+1) ★
 const PERM={
  dmg:['✊','Pulso de la abuela','+19 % de daño',0,0,null,8],
@@ -120,17 +116,33 @@ const PERM={
  audit:['🏛','Amiga en Hacienda','Recargo de facturas un 20 % menor',-2,1,'margin',3],
  exec:['☠','Instinto','Remata insectos con menos del 5 % de vida por nivel',-2,-1,'reach',3]};
 const P=k=>S.perm[k]||0;
-const fresh=()=>({worn:[],items:[],bj:false,loan:0,broke:false,res:null,cups:false,cupsRound:0,round:0,ach:[],bd:0,bt:0,bs:0,prizes:[],opts:null,bonus:0,ch:0,perm:{},seen:-1,won:false,total:0,stars:0,ham:0,money:0,lv:{},bill:0,left:6,debt:0,life:0,paid:0,deaths:0,gain:0,v:2,newlife:false,extra:0});
-let S=fresh();try{const old=JSON.parse(localStorage.bichos4);Object.assign(S,old);if(old.life===undefined){S.life=S.total;S.paid=S.bill}
+const fresh=()=>({worn:[],items:[],bj:false,loan:0,broke:false,res:null,cups:false,cupsRound:0,round:0,ach:[],bd:0,bt:0,bs:0,prizes:[],opts:null,bonus:0,ch:0,perm:{},seen:-1,won:false,total:0,stars:0,ham:0,money:0,lv:{},bill:0,left:7,debt:0,life:0,paid:0,deaths:0,gain:0,v:3,newlife:false,extra:0});
+let S=fresh();
+try{
+ const old=JSON.parse(localStorage.bichos4);
+ Object.assign(S,old);
+ if(old.life===undefined){S.life=S.total;S.paid=S.bill}
  // diferencia de ★ por los capítulos que ya se habían pasado con los valores antiguos
- if(!old.v){S.stars+=[7,13,22,33].slice(0,S.ch).reduce((a,b)=>a+b,0);S.v=2;localStorage.bichos4=JSON.stringify(S)}}catch{}
+ if(!old.v){S.stars+=[7,13,22,33].slice(0,S.ch).reduce((a,b)=>a+b,0);S.v=2}
+ // migración v3: mega nerfeo retroactivo en el árbol normal para partidas existentes
+ if((old.v||0)<3){
+  if(S.lv){
+   for(const k in S.lv){
+    if(U[k])S.lv[k]=Math.min(S.lv[k],U[k][6]);
+    else delete S.lv[k];
+   }
+  }
+  S.v=3;
+  localStorage.bichos4=JSON.stringify(S);
+ }
+}catch{}
 if(S.perm.start){const n=S.perm.start;S.stars+=n*(n+1)/2;delete S.perm.start}
-setCh();S.left=Math.min(S.left,6+P('margin'));
+setCh();S.left=Math.min(S.left,7+P('margin'));
 // puntos al morir: según lo ganado cazando y las facturas pagadas en esta vida
 const deathPts=()=>Math.floor((Math.sqrt(Math.max(0,S.life)/60)+Math.floor(S.paid/3))*(1+.1*P('soul')));
 const savingsAmount=()=>Math.round(BILLS[0][1]*.7*P('savings'));
 // ventajas del árbol al empezar una vida o un capítulo
-function perks(){S.ham=P('racket');S.left=6+P('margin');S.money=Math.max(S.money,savingsAmount())}
+function perks(){S.ham=P('racket');S.left=7+P('margin');S.money=Math.max(S.money,savingsAmount())}
 function die(){
  const n=deathPts();
  S={...fresh(),ach:S.ach,perm:S.perm,stars:S.stars+n,deaths:S.deaths+1,gain:n};
@@ -138,17 +150,18 @@ function die(){
 }
 const save=()=>{try{localStorage.bichos4=JSON.stringify(S)}catch{}};
 const L=k=>S.lv[k]||0;
-const cost=k=>{const x=U[k][7]*(1+(U[k][8]-1)*.6)**L(k)/500;return part((.05+.55*x/(x+.3))*(1-.04*P('deal')))};
+// Precios fijos: no dependen de la factura pendiente
+const cost=k=>Math.max(1,Math.round(U[k][7]*(U[k][8]**L(k))*(1-.04*P('deal'))));
 // nombre, precio, daño x, segundos entre golpes, color
 const HAM=[['Raqueta de juguete',0,1,.8,0xe4573d],['Raqueta a pilas',30,1.39,.73,0xc99a5b],['Raqueta de camping',90,1.77,.66,0x4caf6a],['Raqueta recargable',220,2.31,.59,0x9aa7b0],['Raqueta de cobre',500,2.92,.53,0xd07a3c],['Raqueta de oro',1000,3.7,.47,0xffc93c],['Raqueta de zafiro',2000,4.7,.42,0x3d6fe0],['Raqueta tormenta',3500,5.77,.37,0x5fe0ff],['Raqueta de plasma',6000,7.16,.32,0x9b6bff],['Raqueta de la abuela',11000,10.24,.27,0xff7ac8]];
 function pay(){
  if(!BILLS[S.bill]||S.money<due()||lack())return false;
- const fee=due();S.money-=fee;if(S.left>1&&!S.debt)S.prizes.push({m:2,v:fee});S.money+=Math.round(fee*.03*L('cashback'));S.bill++;S.paid++;S.left=4+L('grace')+P('margin');S.debt=0;return true;
+ const fee=due();S.money-=fee;if(S.left>1&&!S.debt)S.prizes.push({m:2,v:fee});S.money+=Math.round(fee*.01*L('cashback'));S.bill++;S.paid++;S.left=5+L('grace')+P('margin');S.debt=0;return true;
 }
 // premios al pagar: el doble si te adelantas
 const PRIZE={money:['💰 Propina',m=>`+${2.6*m} % de dinero`,m=>S.bonus+=.026*m],dmg:['🔋 Pilas nuevas',m=>`+${4.6*m} % de daño`,m=>S.bd+=.046*m],time:['⏱ Prórroga',m=>`+${m/2} s por ronda`,m=>S.bt+=m/2],speed:['⚡ Muñeca ágil',m=>`+${2.5*m} % de velocidad`,m=>S.bs+=.025*m],cash:['🎁 Reembolso',(m,v)=>`Recuperas ${Math.round(v*.1*m)} €`,(m,v)=>S.money+=Math.round(v*.1*m)]};
-const price=i=>part(RAQ[i]*(1-.08*P('cheap')));
-const due=()=>Math.max(1,Math.round(BILLS[S.bill]?.[1]*(1+Math.max(.05,.2*(1-.15*L('audit')))*(1-.2*P('audit'))*S.debt)));
+const price=i=>Math.max(1,Math.round(HAM[i][1]*(1-.08*P('cheap'))));
+const due=()=>Math.max(1,Math.round(BILLS[S.bill]?.[1]*(1+Math.max(.04,.15*(1-.05*L('audit')))*(1-.2*P('audit'))*S.debt)));
 let run=false,bugs=[],stam=0,cd=0,autoT=0,earned=0,m={x:0,z:0},last=0;
 const c=$('c');
 const R3=new THREE.WebGLRenderer({canvas:c,antialias:true});
@@ -304,30 +317,45 @@ function show(k,b){
  t.style.display='block';
  t.style.left=Math.max(5,Math.min(r.right+10,innerWidth-210))+'px';t.style.top=Math.min(r.bottom+8,innerHeight-110)+'px';
 }
-const weights=()=>Array.from({length:unl()},(_,i)=>(.75+.03*L('nest'))**i);
+const weights=()=>Array.from({length:unl()},(_,i)=>(.75+.01*L('nest'))**i);
 function pick(){
  const w=weights();let r=Math.random()*w.reduce((a,b)=>a+b),i=0;
  while(i<w.length-1&&(r-=w[i])>0)i++;return i;
 }
 function spawn(){
  let t=pick();
- for(const k in RARE){const[p,need]=RARE[k];if(unl()>=need&&Math.random()<p*(1+.25*L('track'))&&!bugs.some(b=>b.t==k))t=+k}
- const I=BUGS[t],gold=t<NORM&&L('gold')>0&&Math.random()<.005+.005*L('gold')+fx('gold')||t<NORM&&Math.random()<.003*L('goldx')+.004*P('gold');
+ for(const k in RARE){const[p,need]=RARE[k];if(unl()>=need&&Math.random()<p*(1+.08*L('track'))&&!bugs.some(b=>b.t==k))t=+k}
+ const I=BUGS[t],gold=t<NORM&&L('gold')>0&&Math.random()<.0015+.0015*L('gold')+fx('gold')||t<NORM&&Math.random()<.001*L('goldx')+.004*P('gold');
  if(t>=NORM){note=note.replace(/ ¡Ha salido.*$/,'');note+=` ¡Ha salido: ${I[0]}!`}
  const b={t,x:Math.random()*14-7,z:Math.random()*8-4,vx:(Math.random()*2-1)*I[4],vz:(Math.random()*2-1)*I[4],hp:Math.ceil(I[2]*HP[S.ch]),max:Math.ceil(I[2]*HP[S.ch]),gold,o:makeBug(t,gold)};
  b.o.position.set(b.x,0,b.z);bugs.push(b);
 }
 function hit(b,d){
  if(b.dead)return;
- if(b.t>=NORM)d*=(1+.385*L('boss'))*(1+.2*P('boss'));
- if(b.hp===b.max)d*=1+.2*L('first');
+ if(b.t>=NORM)d*=(1+.1*L('boss'))*(1+.2*P('boss'));
+ if(b.hp===b.max)d*=1+.06*L('first');
  d=Math.round(d*100)/100;
- b.hp-=d;if(b.hp>0&&b.t<NORM&&b.hp<=b.max*(.1*L('exec')+.05*P('exec')))b.hp=0;pop(b,b.t>=NORM?`❤ ${Math.max(0,Math.ceil(b.hp))}`:'-'+String(Math.round(d*10)/10).replace('.',','),b.t>=NORM?'#ff7ac8':'#fff');b.o.scale.setScalar(1.35);
+ b.hp-=d;if(b.hp>0&&b.t<NORM&&b.hp<=b.max*(.03*L('exec')+.05*P('exec')))b.hp=0;pop(b,b.t>=NORM?`❤ ${Math.max(0,Math.ceil(b.hp))}`:'-'+String(Math.round(d*10)/10).replace('.',','),b.t>=NORM?'#ff7ac8':'#fff');b.o.scale.setScalar(1.35);
  if(b.hp>0)return;
  b.dead=true;scene.remove(b.o);
- if(S.extra<10&&Math.random()<.03*L('over')){S.extra+=.5;stam+=.5}
- if(Math.random()<.08*L('splash'))bugs.filter(o=>!o.dead&&Math.hypot(o.x-b.x,o.z-b.z)<2).forEach(o=>hit(o,(2+L('dmg'))*HP[S.ch]));
- kills++;raw+=(1+Math.min(.325,.00325*L('combo')*kills))*(Math.random()<.026*L('lucky')+.02*P('lucky')?2:1)*BUGS[b.t][3]*.1*(1+.1625*L('value'))*(b.gold?5+.325*L('gval'):1)*(1+.1625*has('ring'))*(1+.0975*has('silver'))*(1+fx('money'))*(1+.195*P('money'))*(1+S.bonus)*(b.t>=NORM?1+.2*L('bounty'):1)*K[S.ch];const totalRaw=Math.round(raw);const v=Math.max(0,totalRaw-earned);S.total+=v;S.life+=v;check();if(b.t>=NORM)award(b.t);
+ if(S.extra<5&&Math.random()<.01*L('over')){S.extra+=.25;stam+=.25}
+ if(Math.random()<.03*L('splash'))bugs.filter(o=>!o.dead&&Math.hypot(o.x-b.x,o.z-b.z)<2).forEach(o=>hit(o,(1+.5*L('dmg'))*HP[S.ch]));
+ kills++;
+ raw+=(1+Math.min(.1,.001*L('combo')*kills))
+ *(Math.random()<.008*L('lucky')+.02*P('lucky')?2:1)
+ *BUGS[b.t][3]*.1
+ *(1+.04*L('value'))
+ *(b.gold?2.5+.1*L('gval'):1)
+ *(1+.1625*has('ring'))
+ *(1+.0975*has('silver'))
+ *(1+fx('money'))
+ *(1+.195*P('money'))
+ *(1+S.bonus)
+ *(b.t>=NORM?1+.06*L('bounty'):1)
+ *K[S.ch];
+ const totalRaw=Math.round(raw);
+ const v=Math.max(0,totalRaw-earned);
+ S.total+=v;S.life+=v;check();if(b.t>=NORM)award(b.t);
  S.money+=v;earned+=v;v&&pop(b,'+'+v+' €','#ffc93c');
 }
 let had;
@@ -339,7 +367,7 @@ const RELICS=[
  [['Espantapájaros','Insectos un 25 % más lentos','slow',.25,0xd9a441,1],['Cesta de cosecha','+23 % de dinero','money',.23,0x8a5a3b,4],['Abono milagroso','+1 % de dorados (con la mejora)','gold',.01,0x6b4a2b,5]],
  [['Trampa eléctrica','Fríe un insecto cada 2,5 s','zap',2.5,0x6fd3ff,0],['Caja fuerte','+26 % de dinero','money',.26,0x6c6e73,4],['Radio vieja','+20 % de velocidad','speed',.2,0xb98a55,4]],
  [['Bidón confiscado','+27 % de daño','dmg',.27,0x7dff4a,2],['Lámpara ultravioleta','Fríe un insecto cada 2 s','zap',2,0x9b6bff,0],['Pruebas de FumiCorp','+39 % de dinero','money',.39,0xf3e6c8,3]]];
-const rid=i=>`c${S.ch}r${i}`,itemCost=i=>part([.3,.45,.6][i]);
+const rid=i=>`c${S.ch}r${i}`,itemCost=i=>[120,260,480][i]*K[S.ch];
 const fx=type=>RELICS[S.ch].reduce((n,r,i)=>n+(r[2]===type&&S.items.includes(rid(i))?r[3]:0),0);
 let gear=new THREE.Group(),zapT=0;
 function showGear(){
@@ -356,10 +384,10 @@ function showGear(){
   else add(new THREE.SphereGeometry(.55,16,12),col,.75);
  });
 }
-function zap(){const t=bugs.find(b=>!b.dead&&b.t<NORM);if(t)hit(t,(4+L('dmg')*2)*HP[S.ch])}
+function zap(){const t=bugs.find(b=>!b.dead&&b.t<NORM);if(t)hit(t,(4+L('dmg')*.5)*HP[S.ch])}
 // joyas: id, nombre, efecto, precio, color, ¿pulsera?
 const JEWELS=[['ring','Anillo de oro','+16 % de dinero',3000,'#ffc93c'],['bolt','Anillo del rayo','Descargas a otro insecto',4500,'#9b6bff'],['ruby','Anillo de rubí','+15 % de daño',3500,'#e4374d'],['sapph','Anillo de zafiro','+10 % de velocidad',3200,'#3d7fff'],['leather','Pulsera de cuero','+3 s por ronda',1500,'#8a5a3b',1],['silver','Pulsera de plata','+10 % de dinero',2800,'#cfd8e3',1]];
-const jewelCost=j=>part(.2+j[3]/10000);
+const jewelCost=j=>Math.round(j[3]*.25*K[S.ch]);
 const has=id=>S.worn.includes(id)?1:0;
 let kills=0;
 let raw=0;
@@ -367,10 +395,10 @@ function start(){
  raw=0;
  kills=0;S.round=(S.round||0)+1;S.extra=0;S.newlife=false;
  nav();had=unl();resize();bugs.forEach(b=>scene.remove(b.o));
- run=true;bugs=[];check();showGear();zapT=0;earned=0;cd=0;autoT=0;stam=15+3*L('stam')+2*P('time')+S.bt+fx('time')+3*has('leather');frame.material.color.set(HAM[S.ham][4]);hud();
+ run=true;bugs=[];check();showGear();zapT=0;earned=0;cd=0;autoT=0;stam=18+L('stam')+2*P('time')+S.bt+fx('time')+3*has('leather');frame.material.color.set(HAM[S.ham][4]);hud();
 }
 function end(){
- run=false;const extraTip=Math.round(earned*(.013*L('tip')+.03*P('tip')));S.money+=extraTip;S.total+=extraTip;S.life+=extraTip;S.res={e:earned+extraTip};S.cups=false;S.bj=false;save();nav('result');
+ run=false;const extraTip=Math.round(earned*(.004*L('tip')+.03*P('tip')));S.money+=extraTip;S.total+=extraTip;S.life+=extraTip;S.res={e:earned+extraTip};S.cups=false;S.bj=false;save();nav('result');
 }
 function settle(){
  note=`Has ganado ${S.res.e} €.`;S.res=null;
@@ -397,11 +425,11 @@ function loop(now){
  R3.render(scene,cam);
 }
 function step(dt){
- while(bugs.length<6+2*L('spawn')+P('bugs'))spawn();
- const R=1+.12*L('area')+.08*L('wide')+.06*P('reach');
+ while(bugs.length<6+L('spawn')+P('bugs'))spawn();
+ const R=1+.04*L('area')+.03*L('wide')+.06*P('reach');
  ring.scale.setScalar(R);ring.position.x=m.x;ring.position.z=m.z;hammer.position.set(m.x,0,m.z);
  for(const b of bugs){
-  const slow=(1-fx('slow'))*(Math.hypot(b.x-m.x,b.z-m.z)<R+1.5?1-.12*L('auto'):1);b.x+=b.vx*dt*slow;b.z+=b.vz*dt*slow;
+  const slow=(1-fx('slow'))*(Math.hypot(b.x-m.x,b.z-m.z)<R+1.5?1-.04*L('auto'):1);b.x+=b.vx*dt*slow;b.z+=b.vz*dt*slow;
   if(b.o.userData.star)b.o.userData.star.rotation.y+=dt*4;
   if(Math.abs(b.x)>7.5)b.vx=-Math.sign(b.x)*Math.abs(b.vx);
   if(Math.abs(b.z)>4.5)b.vz=-Math.sign(b.z)*Math.abs(b.vz);
@@ -413,10 +441,10 @@ function step(dt){
  cd-=dt;stam-=dt;
  const near=bugs.filter(b=>Math.hypot(b.x-m.x,b.z-m.z)<R+.3);
  if(cd<=0&&near.length){
-  cd=HAM[S.ham][3]*.88**L('speed')/(1+S.bs+.1*has('sapph')+fx('speed')+.04*L('frenzy')+.04*P('speed'));swing=1;
-  const swingHit=b=>hit(b,(1+.77*L('dmg'))*HAM[S.ham][2]*(1+.1925*P('dmg'))*(1+S.bd)*(1+.154*has('ruby'))*(1+.0616*L('force'))*(1+fx('dmg'))*(stam<=5?1+.15*L('sprint'):1)*(Math.random()<.077*L('crit')+.03*P('crit')?3+.4*L('critd'):1));
-  near.forEach(swingHit);if(Math.random()<.046*L('double'))near.forEach(swingHit);
-  if(Math.random()<.15*L('chain')+.03*P('chain')){const o=bugs.find(b=>!near.includes(b));if(o)hit(o,(5+L('dmg')*2)*HP[S.ch])}
+  cd=HAM[S.ham][3]*.96**L('speed')/(1+S.bs+.1*has('sapph')+fx('speed')+.015*L('frenzy')+.04*P('speed'));swing=1;
+  const swingHit=b=>hit(b,(1+.2*L('dmg'))*HAM[S.ham][2]*(1+.1925*P('dmg'))*(1+S.bd)*(1+.154*has('ruby'))*(1+.015*L('force'))*(1+fx('dmg'))*(stam<=5?1+.05*L('sprint'):1)*(Math.random()<.02*L('crit')+.03*P('crit')?2+.15*L('critd'):1));
+  near.forEach(swingHit);if(Math.random()<.015*L('double'))near.forEach(swingHit);
+  if(Math.random()<.05*L('chain')+.03*P('chain')){const o=bugs.find(b=>!near.includes(b));if(o)hit(o,(2+L('dmg')*.5)*HP[S.ch])}
   hud();
  }
  if(fx('zap')&&(zapT+=dt)>fx('zap')){zapT=0;zap()}
@@ -481,7 +509,7 @@ const SCREENS={
  story:()=>`<h2>Capítulo ${S.ch+1}: ${CH[S.ch][0]}</h2><div class="card">${CH[S.ch][1]}</div>${btn('menu','Continuar',0,'big')}`,
  end:()=>`<h2>¡La casa es tuya!</h2><div class="card">Ramiro acaba ante el juez, FumiCorp cierra y el barrio vuelve a dormir tranquilo. En el último cajón, la abuela te dejó una nota: «Sabía que podrías».</div>${btn('menu','Seguir jugando')}`,
  menu:()=>`<h2>${CH[S.ch][0]}</h2>${bar()}${nextBtn()}<p style="text-align:center">${note}</p>${btn('play','▶ Cazar insectos',0,'big')}${btn('bills',S.bill<BILLS.length&&S.money>=due()&&!lack()?'🧾 ¡Pagar factura! ('+due()+' €)':'🧾 Facturas')}${S.bill<BILLS.length&&S.left<=2&&S.money<due()*1.35?`<p style="text-align:center;color:var(--gold)">⚠ Decisión: guarda para la factura (${due()} €) o sube Prórroga en el Árbol.</p>`:''}<h3>Mejoras</h3><div class="grid">${btn('tree','🌳 Árbol')}${btn('shop','🏸 Raquetas')}${btn('relics','🕯 Reliquias')}${btn('hand','✋ Tu mano')}</div><h3>Apuestas</h3><div class="grid">${btn('cups',cupsUsedThisRound()?'🥤 Vasos (usados)':'🥤 Los vasos')}${btn('bj','🃏 Blackjack')}</div><hr><div class="grid">${btn('bugs','🐞 Insectos')}${btn('logros','🏆 Logros')}${btn('story','📖 Historia')}${btn('rebirth','★ Renacimiento')}</div>`,
- bills:()=>`<h2>Facturas</h2>${nextBtn()}${S.loan?`<div class="card"><span>Prestamista</span><span>${S.loan} €</span></div>${btn('loan','Devolver préstamo',S.money<S.loan)}`:''}<p style="text-align:center">Cuanto más mejores, antes pagarás.</p><p style="text-align:center">Si pagas antes del último día y sin recargo, eliges 1 de 3 premios.</p><p style="text-align:center">Mejoras en facturas: +${L('grace')+P('margin')} r. margen, -${L('audit')*15} % recargo</p><p style="text-align:center">Activos: +${Math.round(S.bonus*100)} % dinero, +${Math.round(S.bd*100)} % daño, +${S.bt} s, +${Math.round(S.bs*100)} % velocidad</p>`+BILLS.map((f,i)=>`<div class="card"><span>${f[0]}<br><small>${i===S.bill?`Vence en ${S.left} ronda(s)`:i<S.bill?'Al día':'Próximamente'}</small></span><span>${i===S.bill?due():f[1]} €</span>${i<=S.bill?`<span class="stamp ${i<S.bill?'':'no'}">${i<S.bill?'Pagada':'Pendiente'}</span>`:''}</div>${i===S.bill?btn('pay',`Pagar ${due()} €<br><small>${lack()?`Te faltan ${lack()} mejoras`:S.left>1&&!S.debt?'Con premio':'Sin premio: '+(S.debt?'vas con recargo':'es el último día')}</small>`,S.money<due()||lack()>0):''}`).join(''),
+ bills:()=>`<h2>Facturas</h2>${nextBtn()}${S.loan?`<div class="card"><span>Prestamista</span><span>${S.loan} €</span></div>${btn('loan','Devolver préstamo',S.money<S.loan)}`:''}<p style="text-align:center">Cuanto más mejores, antes pagarás.</p><p style="text-align:center">Si pagas antes del último día y sin recargo, eliges 1 de 3 premios.</p><p style="text-align:center">Mejoras en facturas: +${L('grace')+P('margin')} r. margen, -${L('audit')*5} % recargo</p><p style="text-align:center">Activos: +${Math.round(S.bonus*100)} % dinero, +${Math.round(S.bd*100)} % daño, +${S.bt} s, +${Math.round(S.bs*100)} % velocidad</p>`+BILLS.map((f,i)=>`<div class="card"><span>${f[0]}<br><small>${i===S.bill?`Vence en ${S.left} ronda(s)`:i<S.bill?'Al día':'Próximamente'}</small></span><span>${i===S.bill?due():f[1]} €</span>${i<=S.bill?`<span class="stamp ${i<S.bill?'':'no'}">${i<S.bill?'Pagada':'Pendiente'}</span>`:''}</div>${i===S.bill?btn('pay',`Pagar ${due()} €<br><small>${lack()?`Te faltan ${lack()} mejoras`:S.left>1&&!S.debt?'Con premio':'Sin premio: '+(S.debt?'vas con recargo':'es el último día')}</small>`,S.money<due()||lack()>0):''}`).join(''),
  shop:()=>'<h2>Raquetas</h2>'+HAM.map((h,i)=>btn('r'+i,`${h[0]}<br><small>Daño x${h[2]}. ${i===S.ham?'En uso':i<S.ham?'Superada':price(i)+' €'}</small>`,i!==S.ham+1||S.money<price(i))).join(''),
  bugs:()=>'<h2>Insectos</h2>'+BUGS.slice(0,NORM).map((f,i)=>`<div class="card"><span>${i<unl()?f[0]:'???'}</span><small>${i<unl()?`Vida ${Math.ceil(f[2]*HP[S.ch])}, da ${Math.round(f[3]*.1*K[S.ch])} €. Sale el ${Math.max(1,Math.round(100*weights()[i]/weights().reduce((a,b)=>a+b)))} %`:`Aparece al ganar ${Math.round(UNL[i]*goal())} €`}</small></div>`).join('')+Object.entries(RARE).map(([k,[p,need]])=>`<div class="card"><span>★ ${unl()>=need?BUGS[k][0]:'???'}</span><small>${unl()>=need?`Vida ${Math.ceil(BUGS[k][2]*HP[S.ch])}, botín enorme. Muy raro`:`Coloso: aparece con ${need} insectos`}</small></div>`).join(''),
  rebirth:()=>`<h2>Renacimiento</h2><p style="text-align:center">Tienes ${S.stars} ★</p>${btn('rtree','🌳 Árbol de renacimiento',0,'big')}<div class="card"><span>Si mueres ahora ganarías<br><small>Cuanto más ganes cazando y más facturas pagues, más puntos</small></span><span>${deathPts()} ★</span></div><p>${S.ch<4?`Capítulo ${S.ch+1} de 5. Al pagar todas las facturas pasas de capítulo, ganas ${STARS[S.ch]} ★ y reinicias dinero, mejoras, raqueta y facturas.`:'Ya estás en el último capítulo.'}${S.loan?' Primero devuelve el préstamo.':''}</p>${S.ch<4?btn('again','Pasar de capítulo',!ready(),'big'):''}${btn('wipe',wipe?'¿Borrar todo? Pulsa otra vez':'Borrar partida')}`
@@ -591,4 +619,3 @@ if(S.broke&&lack()){S.broke=false;S.left=1;save()}
 if(S.broke){S.left=0;if(pay()){S.broke=false;S.prizes=[];save()}}
 nav(S.seen<S.ch?'story':'menu');resize();requestAnimationFrame(loop);
 </script></body></html>
-```[cite: 1]
