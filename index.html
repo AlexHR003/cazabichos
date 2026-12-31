@@ -128,12 +128,13 @@ if(S.perm.start){const n=S.perm.start;S.stars+=n*(n+1)/2;delete S.perm.start}
 setCh();S.left=Math.min(S.left,6+P('margin'));
 // puntos al morir: según lo ganado cazando y las facturas pagadas en esta vida
 const deathPts=()=>Math.floor((Math.sqrt(Math.max(0,S.life)/60)+Math.floor(S.paid/3))*(1+.1*P('soul')));
+const savingsAmount=()=>Math.round(BILLS[0][1]*.7*P('savings'));
 // ventajas del árbol al empezar una vida o un capítulo
-function perks(){S.ham=P('racket');S.left=6+P('margin')}
+function perks(){S.ham=P('racket');S.left=6+P('margin');S.money=Math.max(S.money,savingsAmount())}
 function die(){
  const n=deathPts();
  S={...fresh(),ach:S.ach,perm:S.perm,stars:S.stars+n,deaths:S.deaths+1,gain:n};
- setCh();perks();S.money=BILLS[1][1]*P('savings');S.newlife=true;
+ setCh();perks();S.newlife=true;
 }
 const save=()=>{try{localStorage.bichos4=JSON.stringify(S)}catch{}};
 const L=k=>S.lv[k]||0;
@@ -289,7 +290,7 @@ function tree(){
    if(max||funds()<price_(k))return show(k,b);
    if(re){S.stars-=price_(k);S.perm[k]=P(k)+1;
     // si la vida aún no ha empezado, la ventaja se nota ya
-    if(S.newlife){if(k==='racket')S.ham=Math.max(S.ham,P(k));if(k==='margin')S.left++;if(k==='savings')S.money+=BILLS[1][1]}
+    if(S.newlife){if(k==='racket')S.ham=Math.max(S.ham,P(k));if(k==='margin')S.left++;if(k==='savings')S.money=savingsAmount()}
    }else{S.money-=price_(k);S.lv[k]=L(k)+1}
    save();tree();hud();const nb=w.querySelector(`[aria-label="${u[1]}"]`);show(k,nb)};
   b.onmouseenter=b.onfocus=()=>show(k,b);
@@ -326,7 +327,7 @@ function hit(b,d){
  b.dead=true;scene.remove(b.o);
  if(S.extra<10&&Math.random()<.03*L('over')){S.extra+=.5;stam+=.5}
  if(Math.random()<.08*L('splash'))bugs.filter(o=>!o.dead&&Math.hypot(o.x-b.x,o.z-b.z)<2).forEach(o=>hit(o,(2+L('dmg'))*HP[S.ch]));
- kills++;raw+=(1+Math.min(.325,.00325*L('combo')*kills))*(Math.random()<.026*L('lucky')+.02*P('lucky')?2:1)*BUGS[b.t][3]*.1*(1+.1625*L('value'))*(b.gold?5+.325*L('gval'):1)*(1+.1625*has('ring'))*(1+.0975*has('silver'))*(1+fx('money'))*(1+.195*P('money'))*(1+S.bonus)*(b.t>=NORM?1+.2*L('bounty'):1)*K[S.ch];const v=Math.max(0,Math.round(roundCap*(1-Math.exp(-raw/roundCap)))-earned);S.total+=v;S.life+=v;check();if(b.t>=NORM)award(b.t);
+ kills++;raw+=(1+Math.min(.325,.00325*L('combo')*kills))*(Math.random()<.026*L('lucky')+.02*P('lucky')?2:1)*BUGS[b.t][3]*.1*(1+.1625*L('value'))*(b.gold?5+.325*L('gval'):1)*(1+.1625*has('ring'))*(1+.0975*has('silver'))*(1+fx('money'))*(1+.195*P('money'))*(1+S.bonus)*(b.t>=NORM?1+.2*L('bounty'):1)*K[S.ch];const totalRaw=Math.round(raw);const v=Math.max(0,totalRaw-earned);S.total+=v;S.life+=v;check();if(b.t>=NORM)award(b.t);
  S.money+=v;earned+=v;v&&pop(b,'+'+v+' €','#ffc93c');
 }
 let had;
@@ -361,10 +362,9 @@ const JEWELS=[['ring','Anillo de oro','+16 % de dinero',3000,'#ffc93c'],['bolt',
 const jewelCost=j=>part(.2+j[3]/10000);
 const has=id=>S.worn.includes(id)?1:0;
 let kills=0;
-// tope suave por ronda: cazando se gana como mucho el 70 % de la factura pendiente
-let raw=0,roundCap=1;
+let raw=0;
 function start(){
- raw=0;roundCap=Math.max(3,curBill()*.7);
+ raw=0;
  kills=0;S.round=(S.round||0)+1;S.extra=0;S.newlife=false;
  nav();had=unl();resize();bugs.forEach(b=>scene.remove(b.o));
  run=true;bugs=[];check();showGear();zapT=0;earned=0;cd=0;autoT=0;stam=15+3*L('stam')+2*P('time')+S.bt+fx('time')+3*has('leather');frame.material.color.set(HAM[S.ham][4]);hud();
@@ -545,7 +545,7 @@ $('screen').onclick=e=>{
  if(a[0]==='q'){const p=S.prizes.shift();PRIZE[S.opts[i]][2](p.m,p.v);S.opts=null;save();return nav('menu')}
  else if(a==='pay')pay();
  else if(a==='r'+i){S.money-=price(i);S.ham=i}
- else if(a==='again'){if(!ready())return;S={...fresh(),ach:S.ach,ch:S.ch+1,stars:S.stars+STARS[S.ch],perm:S.perm,life:S.life,paid:S.paid,deaths:S.deaths};setCh();perks();S.money=0;note='Empieza un nuevo capítulo.';save();return nav('story')}
+ else if(a==='again'){if(!ready())return;S={...fresh(),ach:S.ach,ch:S.ch+1,stars:S.stars+STARS[S.ch],perm:S.perm,life:S.life,paid:S.paid,deaths:S.deaths};setCh();perks();note='Empieza un nuevo capítulo.';save();return nav('story')}
  else if(a==='wipe'){if(!wipe){wipe=true;return nav(view)}S=fresh();setCh();save();return nav('story')}
  save();nav(view);
 };
@@ -591,3 +591,4 @@ if(S.broke&&lack()){S.broke=false;S.left=1;save()}
 if(S.broke){S.left=0;if(pay()){S.broke=false;S.prizes=[];save()}}
 nav(S.seen<S.ch?'story':'menu');resize();requestAnimationFrame(loop);
 </script></body></html>
+```[cite: 1]
